@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Eko - Speak Confidently</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for easy color changes */
+        :root {
+            --primary-color: #00796b; /* Teal */
+            --secondary-color: #f5f5f5; /* Light Gray */
+            --accent-color: #ff7043; /* Coral Orange */
+            --text-color: #333;
+            --heading-font: 'Montserrat', sans-serif;
+            --body-font: 'Lato', sans-serif;
+        }
+
+        /* General Styles */
+        body {
+            font-family: var(--body-font);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        section:nth-of-type(odd) {
+            background-color: var(--secondary-color);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--heading-font);
+            color: var(--primary-color);
+        }
+
+        h2 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        header h1 { /* Headline */
+            font-size: 3.8em;
+            color: white;
+            margin: 0;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        header p { /* Subheadline */
+            font-size: 1.4em;
+            margin: 20px auto 40px auto;
+            max-width: 600px;
+        }
+
+        .cta-button { /* Call to Action Button */
+            background-color: var(--accent-color);
+            color: white;
+            padding: 18px 35px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #e65100; /* Darker Orange */
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Dynamic Layout for sections */
+        .split-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+
+        .split-section .text-content, .split-section .image-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .split-section img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Featured Programs */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            text-align: left;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .program-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .program-card-content {
+            padding: 25px;
+        }
+
+        /* Testimonial Section */
+        #testimonials {
+            background: var(--primary-color);
+            color: white;
+        }
+        #testimonials h2 {
+            color: white;
+        }
+        .testimonial-box {
+            max-width: 800px;
+            margin: 40px auto 0 auto;
+        }
+        .testimonial-quote {
+            font-size: 1.3em;
+            font-style: italic;
+            line-height: 1.8;
+        }
+        .testimonial-author {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 20px;
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #263238; /* Dark Slate Gray */
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        footer p {
+            margin: 10px 0;
+            opacity: 0.8;
+        }
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .footer-info {
+            margin-top: 30px;
+            border-top: 1px solid #455a64;
+            padding-top: 30px;
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Speak English Confidently. Learn with Eko.</h1>
+        <p>Personalized, practical, and proven methods to help you achieve your English goals faster.</p>
+        <a href="#contact" class="cta-button">Book a Free Consultation</a>
+    </header>
+
+    <main>
+        <section id="benefits">
+            <div class="container">
+                <div class="split-section">
+                    <div class="image-content">
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="A friendly tutor helping a student">
+                    </div>
+                    <div class="text-content">
+                        <h2>Personalized Coaching, Real Results</h2>
+                        <p>Forget boring, one-size-fits-all classes. With 'English with Eko', every lesson is tailored to your unique goals, learning style, and interests. We focus on what you need to succeed, whether it's for your career, studies, or personal confidence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>Trusted by Learners Like You</h2>
+                 <div class="testimonial-box">
+                    <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Happy student photo" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid white;">
+                    <p class="testimonial-quote">"Eko is an amazing teacher! He didn't just teach me grammar; he taught me how to be confident. My presentation skills in English have improved dramatically, and my boss is very impressed. Highly recommended!"</p>
+                    <span class="testimonial-author">- David L., Software Engineer</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="programs">
+            <div class="container">
+                <h2>Find Your Perfect Program</h2>
+                <p>Choose a path that’s right for your journey. Each program is designed for maximum impact.</p>
+                <div class="program-grid">
+                    <div class="program-card">
+                        <img src="https://images.unsplash.com/photo-1549887552-cb13a2d35402?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Person starting on a journey">
+                        <div class="program-card-content">
+                            <h3>Eko's Fluency Kickstarter</h3>
+                            <p>Perfect for beginners. Build a strong foundation and start speaking from day one with practical, everyday English.</p>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <img src="https://images.unsplash.com/photo-1573496130407-57329f01f769?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Confident professional giving a presentation">
+                        <div class="program-card-content">
+                            <h3>Career Accelerator English</h3>
+                            <p>Advance your career. Focus on professional communication, from writing effective emails to leading meetings.</p>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <img src="https://images.unsplash.com/photo-1534972759313-55b3671a3d3c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="People from different cultures connecting">
+                        <div class="program-card-content">
+                            <h3>The Global Communicator</h3>
+                            <p>For advanced speakers. Refine your accent, master cultural nuances, and become a truly global communicator.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bonus">
+            <div class="container">
+                <h2>Get a Head Start!</h2>
+                <p>Book a free 20-minute consultation call this week and receive a <strong>Personalized English Learning Roadmap</strong>, crafted just for you, absolutely free!</p>
+                <a href="#contact" class="cta-button">Claim Your Free Roadmap</a>
+            </div>
+        </section>
+
+        <section id="closing">
+             <div class="container">
+                 <div class="split-section">
+                    <div class="text-content">
+                        <h2>Stop Waiting. Start Speaking.</h2>
+                        <p>Your English goals are within reach. The only thing missing is the first step. Limited consultation slots are available each week to ensure quality. Book yours before they're all gone!</p>
+                         <a href="#contact" class="cta-button" style="margin-top: 20px; display: inline-block;">I'm Ready!</a>
+                    </div>
+                    <div class="image-content">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="A confident person ready to start">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <p>Ready to begin? Let's connect!</p>
+            <p>
+                <strong>Email:</strong> <a href="mailto:hello@englishwitheko.com">hello@englishwitheko.com</a>
+            </p>
+             <p>
+                <strong>WhatsApp:</strong> <a href="#">+62 812 3456 7890</a>
+            </p>
+             <p>
+                <strong>Instagram:</strong> <a href="#" target="_blank">@englishwitheko</a>
+            </p>
+            <div class="footer-info">
+                <strong>Nama:</strong> Muhammad Ramdhan Eko Sutanto.
+                <br>
+                <strong>Kelas:</strong> ESP 7C
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
